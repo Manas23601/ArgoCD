@@ -6,4 +6,4 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/manas23601/argocd-demo
-    newTag: latest   # CI rewrites this to the commit SHA on every app change
+    newTag: 1ff42f3716e59dad552c8d93a858453bb64e8511
