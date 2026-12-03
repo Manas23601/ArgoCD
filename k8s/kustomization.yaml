@@ -6,4 +6,4 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/manas23601/argocd-demo
-    newTag: 1ff42f3716e59dad552c8d93a858453bb64e8511
+    newTag: fa5c9684bc814e85bdefc73c977a0ffcb1cf2cc0
