@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>argocd-demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; color: #1f2933; }
+    h1 { font-size: 1.5rem; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; }
+    dt { color: #616e7c; }
+    dd { margin: 0; font-family: ui-monospace, monospace; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>Hello from argocd-demo 👋</h1>
+  <dl>
+    <dt>Version</dt><dd id="version">…</dd>
+    <dt>Pod</dt><dd id="pod">…</dd>
+    <dt>Started</dt><dd id="startedAt">…</dd>
+  </dl>
+  <script>
+    fetch('/api/info').then(r => r.json()).then(info => {
+      for (const k of ['version', 'pod', 'startedAt']) document.getElementById(k).textContent = info[k];
+    });
+  </script>
+</body>
+</html>

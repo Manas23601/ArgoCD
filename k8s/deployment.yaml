@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: argocd-demo }
+  template:
+    metadata:
+      labels: { app: argocd-demo }
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/manas23601/argocd-demo   # tag is set in kustomization.yaml
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+          resources:
+            requests: { cpu: 10m, memory: 64Mi }
+            limits: { memory: 128Mi }
